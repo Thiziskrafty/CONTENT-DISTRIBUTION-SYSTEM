@@ -15,3 +15,6 @@ Install Python 3.11+ and FFmpeg (including ffprobe). Run `python engine.py --hel
 - Approved publishing integration and performance feedback
 
 Do not expose the CLI or a future dashboard to the internet without authentication and deployment review. Do not deploy on the existing radio server before benchmarking.
+
+## Continuous integration
+GitHub Actions runs syntax checks and four tests, including rights filtering, invalid input, partial-file cleanup and a synthetic FFmpeg render with duplicate handling. It does not publish content or validate any external service or production deployment.

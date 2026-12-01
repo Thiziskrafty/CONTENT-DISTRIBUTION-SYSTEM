@@ -1,0 +1,31 @@
+name: Content engine CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg if missing
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Syntax and manifest checks
+        run: |
+          python -m py_compile engine.py test_engine.py
+          python -m json.tool manifest.example.json >/dev/null
+      - name: Unit tests and synthetic video render
+        run: python -m unittest -v
